@@ -28,7 +28,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 LINE_REPLY_URL = "https://api.line.me/v2/bot/message/reply"
 GEMINI_URL = (
     "https://generativelanguage.googleapis.com/v1beta/models/"
-    "gemini-2.0-flash:generateContent"
+    "gemini-flash-latest:generateContent"
 )
 
 SYSTEM_PROMPT = (
