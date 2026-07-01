@@ -61,10 +61,20 @@ def ask_gemini(user_text: str) -> str:
             f"{GEMINI_URL}?key={GEMINI_API_KEY}",
             headers={"Content-Type": "application/json"},
             json=payload,
-            timeout=25,
+            timeout=50,
         )
         data = resp.json()
+
+        if "candidates" not in data:
+            # ปริ๊นท์รายละเอียดเต็มๆ ออก log เพื่อดูสาเหตุจริง
+            print(f"!! Gemini ตอบกลับผิดปกติ (status {resp.status_code}): {data}")
+            return "ขอโทษครับ ระบบ AI ไม่สามารถตอบคำถามนี้ได้ตอนนี้ ลองถามใหม่อีกครั้งนะครับ"
+
         return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+
+    except requests.exceptions.Timeout:
+        print("!! เรียก Gemini timeout (เกิน 50 วินาที)")
+        return "ขอโทษครับ ระบบ AI ตอบช้ากว่าปกติ ลองถามใหม่อีกครั้งนะครับ"
     except Exception as e:
         print(f"!! เรียก Gemini ไม่สำเร็จ: {e}")
         return "ขอโทษครับ ตอนนี้ระบบ AI ขัดข้องชั่วคราว ลองใหม่อีกครั้งนะครับ"
